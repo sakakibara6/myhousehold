@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17191e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>かんたん家計簿</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">PERSONAL FINANCE</p>
+        <h1>かんたん家計簿</h1>
+      </div>
+    </header>
+
+    <section class="summary-grid">
+      <article class="summary-card primary">
+        <span>今月の支出</span>
+        <strong id="monthTotal">¥0</strong>
+        <small id="monthLabel"></small>
+      </article>
+      <article class="summary-card">
+        <span>今日の支出</span>
+        <strong id="todayTotal">¥0</strong>
+        <small id="todayLabel"></small>
+      </article>
+    </section>
+
+    <nav class="tabs" aria-label="画面切り替え">
+      <button class="tab active" data-view="entry">支出入力</button>
+      <button class="tab" data-view="history">履歴</button>
+      <button class="tab" data-view="categories">カテゴリ設定</button>
+    </nav>
+
+    <section id="entryView" class="view">
+      <div class="section-heading">
+        <div><p class="eyebrow">QUICK ENTRY</p><h2>支出を記録</h2></div>
+        <span class="hint">入力は端末内に保存</span>
+      </div>
+      <label class="field-label" for="amount">金額</label>
+      <div class="amount-wrap"><span>¥</span><input id="amount" inputmode="numeric" type="number" min="1" step="1" placeholder="0" autocomplete="off"></div>
+      <div class="row-between category-heading">
+        <label class="field-label">カテゴリ</label>
+        <button class="text-button" id="manageCategories">カテゴリを編集</button>
+      </div>
+      <div id="categoryPicker" class="category-picker"></div>
+      <label class="field-label" for="memo">メモ（任意）</label>
+      <input id="memo" class="text-input" type="text" maxlength="60" placeholder="例：スーパーで買い物">
+      <button id="saveExpense" class="save-button">支出を保存する</button>
+      <p id="entryMessage" class="message" role="status"></p>
+    </section>
+
+    <section id="historyView" class="view hidden">
+      <div class="section-heading"><div><p class="eyebrow">TRANSACTIONS</p><h2>支出履歴</h2></div></div>
+      <div id="historyList" class="history-list"></div>
+    </section>
+
+    <section id="categoriesView" class="view hidden">
+      <div class="section-heading"><div><p class="eyebrow">CUSTOMIZE</p><h2>カテゴリ設定</h2></div></div>
+      <p class="description">カテゴリを追加・編集・削除できます。削除しても過去の支出記録は残り、「未分類」として表示されます。</p>
+      <form id="categoryForm" class="category-form">
+        <div class="form-row">
+          <label class="field-label" for="categoryName">カテゴリ名</label>
+          <input id="categoryName" class="text-input grow" maxlength="20" placeholder="例：ペット" required>
+        </div>
+        <button class="save-button compact" type="submit" id="categorySubmit">カテゴリを追加</button>
+        <button class="text-button hidden" type="button" id="cancelEdit">編集をキャンセル</button>
+      </form>
+      <div id="categoryList" class="settings-list"></div>
+      <div class="data-actions">
+        <button class="outline-button" id="exportBtn">CSVを書き出す</button>
+        <button class="outline-button" id="exportJsonBtn">JSONバックアップ</button>
+        <button class="outline-button danger-text" id="clearBtn">全データを削除</button>
+      </div>
+    </section>
+
+    <footer>データはこのブラウザ内に保存されます。</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

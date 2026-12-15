@@ -1,0 +1,10 @@
+{
+  "name": "かんたん家計簿",
+  "short_name": "家計簿",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#101216",
+  "theme_color": "#17191e",
+  "lang": "ja",
+  "description": "端末内に支出を記録するシンプルな家計簿"
+}
